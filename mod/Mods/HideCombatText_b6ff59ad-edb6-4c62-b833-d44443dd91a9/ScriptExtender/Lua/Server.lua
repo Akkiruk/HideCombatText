@@ -7,16 +7,43 @@ local FILE = "HideCombatText/settings.json"
 local HEAR_RANGE = 30
 
 local enabled = true
+local showFailedRolls = true
 -- heard[npc][dialog] = true
 local heard = {}
+
+-- the game's own "Hide Failed Perception Rolls" from custom difficulty, no popup, sound or log line
+local HIDE_FAILED = "19e33ff1-76fc-4447-a5ff-09a001e9544f"
+Ext.Vars.RegisterModVariable(ModuleUUID, "FailedRollsBefore", {})
+
+local function applyFailedRolls()
+    local holder = Ext.Entity.GetAllEntitiesWithComponent("RulesetModifiers")[1]
+    if not holder then return end
+    local modifiers = holder.RulesetModifiers.Modifiers
+    local vars = Ext.Vars.GetModVariables(ModuleUUID)
+    -- remember what the save had so unticking puts it back
+    local before = vars.FailedRollsBefore
+    if not showFailedRolls then
+        if before == nil then vars.FailedRollsBefore = modifiers[HIDE_FAILED] == true end
+        modifiers[HIDE_FAILED] = true
+    elseif before ~= nil then
+        modifiers[HIDE_FAILED] = before
+        vars.FailedRollsBefore = nil
+    else
+        return
+    end
+    holder:Replicate("RulesetModifiers")
+end
 
 local function loadSetting()
     if MCM then
         enabled = MCM.Get("npc_lines_once") ~= false
+        showFailedRolls = MCM.Get("show_failed_rolls") ~= false
         return
     end
     local ok, saved = pcall(Ext.Json.Parse, Ext.IO.LoadFile(FILE) or "")
-    enabled = not (ok and type(saved) == "table" and saved.npc_lines_once == false)
+    local valid = ok and type(saved) == "table"
+    enabled = not (valid and saved.npc_lines_once == false)
+    showFailedRolls = not (valid and saved.show_failed_rolls == false)
 end
 
 local function partyNear(npc)
@@ -66,12 +93,19 @@ Ext.Osiris.RegisterListener("DialogStarted", 2, "after", function(_, instance)
     end
 end)
 
+Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function()
+    applyFailedRolls()
+end)
+
 Ext.Events.SessionLoaded:Subscribe(function()
     loadSetting()
     local mcmEvents = Ext.ModEvents.BG3MCM
     if not mcmEvents then return end
     local function onChange(payload)
-        if payload and payload.modUUID == ModuleUUID then loadSetting() end
+        if payload and payload.modUUID == ModuleUUID then
+            loadSetting()
+            applyFailedRolls()
+        end
     end
     mcmEvents.MCM_Setting_Saved:Subscribe(onChange)
     mcmEvents.MCM_Setting_Reset:Subscribe(onChange)

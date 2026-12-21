@@ -99,6 +99,13 @@
                             "Type": "checkbox",
                             "Default": true,
                             "Description": "The roll when someone tries to spot you sneaking."
+                        },
+                        {
+                            "Id": "show_failed_rolls",
+                            "Name": "Show failed perception rolls",
+                            "Type": "checkbox",
+                            "Default": true,
+                            "Description": "Untick to turn on the game's own Hide Failed Perception Rolls from custom difficulty on any difficulty. Failed passive rolls get no dice or sound, and failed perception stays out of the log too. The host's setting counts in multiplayer. It sticks to the save, so tick it again before removing the mod."
                         }
                     ]
                 },

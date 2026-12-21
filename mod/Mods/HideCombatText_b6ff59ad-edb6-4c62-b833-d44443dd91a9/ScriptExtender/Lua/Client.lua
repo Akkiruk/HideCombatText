@@ -6,7 +6,7 @@
 local DEFAULTS = {
     show_damage = false, show_other_floating = false, show_attack_results = false, show_crit_animation = false,
     show_status_names = false, show_xp = false, show_initiative = true, show_saves = true, show_stealth = true,
-    show_chatter = true, hide_when = "Always", npc_lines_once = true,
+    show_chatter = true, hide_when = "Always", npc_lines_once = true, show_failed_rolls = true,
 }
 local FILE = "HideCombatText/settings.json"
 

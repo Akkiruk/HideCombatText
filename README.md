@@ -11,7 +11,8 @@ then stay quiet. Talk to one of them and you'll hear their lines again.
 
 - Numbers: damage numbers, XP gained, other floating text (from the game or other mods)
 - Attacks and conditions: attack results like Miss, condition names like Prone, the crit d20 flash
-- Dice: initiative, saving throws and checks, stealth rolls
+- Dice: initiative, saving throws and checks, stealth rolls, and failed perception rolls (switches on the game's own
+  Hide Failed Perception Rolls from custom difficulty, so it works on Honour and the rest too)
 - NPCs: overhead chatter text, ambient lines only once
 
 Conversations and cutscene subtitles are never touched.
@@ -22,8 +23,9 @@ Conversations and cutscene subtitles are never touched.
 - Mod Configuration Menu (optional). Without it the settings live in
   `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Script Extender\HideCombatText\settings.json`
 
-Client side only for the popups, so in multiplayer everyone picks their own. The NPC lines setting is the host's.
-Safe to add or remove mid-playthrough, it adds nothing to your save.
+Client side only for the popups, so in multiplayer everyone picks their own. The NPC lines and failed
+perception settings are the host's. Safe to add or remove mid-playthrough. The only thing it puts in a save is the
+failed perception option if you untick it, so tick it again before removing the mod.
 
 ## Building
 
