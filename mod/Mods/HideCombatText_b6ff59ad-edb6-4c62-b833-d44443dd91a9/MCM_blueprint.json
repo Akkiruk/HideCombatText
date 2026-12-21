@@ -13,10 +13,10 @@
                     "Settings": [
                         {
                             "Id": "hide_when",
-                            "Name": "Hide unticked text",
+                            "Name": "When to hide unticked text",
                             "Type": "enum",
                             "Default": "Always",
-                            "Description": "Everything you untick below is hidden at these times. Changes apply right away.",
+                            "Description": "Ticked means you see it, unticked means it gets hidden at these times. Changes apply right away.",
                             "Options": { "Choices": ["Always", "In combat only", "Outside combat only"] }
                         }
                     ]
@@ -24,25 +24,24 @@
                 {
                     "SectionId": "numbers",
                     "SectionName": "Numbers",
-                    "SectionDescription": "Ticked shows, unticked hides.",
                     "Settings": [
                         {
                             "Id": "show_damage",
-                            "Name": "Damage numbers",
+                            "Name": "Show damage numbers",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "The numbers that float up when anything takes damage."
                         },
                         {
                             "Id": "show_xp",
-                            "Name": "Experience gained",
+                            "Name": "Show experience gained",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "The XP number after a kill or a skill check."
                         },
                         {
                             "Id": "show_other_floating",
-                            "Name": "Other floating text",
+                            "Name": "Show other floating text",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "Anything else that floats up from a character, from the game or from other mods."
@@ -55,21 +54,21 @@
                     "Settings": [
                         {
                             "Id": "show_attack_results",
-                            "Name": "Attack results",
+                            "Name": "Show attack results",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "Text like Miss over someone's head after an attack."
                         },
                         {
                             "Id": "show_status_names",
-                            "Name": "Condition names",
+                            "Name": "Show condition names",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "A condition's name popping up when it lands or wears off, like Prone or Burning."
                         },
                         {
                             "Id": "show_crit_animation",
-                            "Name": "Critical hit animation",
+                            "Name": "Show critical hit animation",
                             "Type": "checkbox",
                             "Default": false,
                             "Description": "The big d20 flash on a critical hit."
@@ -82,21 +81,21 @@
                     "Settings": [
                         {
                             "Id": "show_initiative",
-                            "Name": "Initiative rolls",
+                            "Name": "Show initiative rolls",
                             "Type": "checkbox",
                             "Default": true,
                             "Description": "The d20 over everyone when a fight starts."
                         },
                         {
                             "Id": "show_saves",
-                            "Name": "Saving throws and checks",
+                            "Name": "Show saving throws and checks",
                             "Type": "checkbox",
                             "Default": true,
                             "Description": "The d20 over a character for saving throws and passive skill checks."
                         },
                         {
                             "Id": "show_stealth",
-                            "Name": "Stealth rolls",
+                            "Name": "Show stealth rolls",
                             "Type": "checkbox",
                             "Default": true,
                             "Description": "The roll when someone tries to spot you sneaking."
@@ -109,7 +108,7 @@
                     "Settings": [
                         {
                             "Id": "show_chatter",
-                            "Name": "NPC chatter text",
+                            "Name": "Show NPC chatter text",
                             "Type": "checkbox",
                             "Default": true,
                             "Description": "The text of lines NPCs say as you walk past. Conversations and cutscene subtitles are never touched."
