@@ -133,7 +133,7 @@ local function syncOverlay(overlay)
             if kind == "ItemsControl" then
                 syncList(child, worldText)
             elseif child:GetProperty("Name") == "CritCamInfo" then
-                -- the game waits for this animation to finish and a collapsed one never starts,
+                -- the game gets told when this animation ends, and a collapsed one never starts,
                 -- so let it play see-through
                 local opacity = hides("show_crit_animation") and 0 or 1
                 if child:GetProperty("Opacity") ~= opacity then child:SetProperty("Opacity", opacity) end
