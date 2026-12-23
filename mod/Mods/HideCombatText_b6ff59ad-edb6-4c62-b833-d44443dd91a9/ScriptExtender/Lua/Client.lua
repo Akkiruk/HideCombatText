@@ -187,10 +187,10 @@ local function checkCombat()
     inCombat = now - combatSeenAt < 2500
 end
 
-local frame, warned = 0, false
-Ext.Events.Tick:Subscribe(function()
-    frame = frame + 1
-    if frame % 15 == 1 then checkCombat() end
+local frame, warned, queued = 0, false, false
+
+local function syncUI()
+    queued = false
     -- UI elements come and go between frames, one bad frame shouldn't spam the console
     local ok, err = pcall(function()
         eachWidget("Overlay", syncOverlay)
@@ -199,6 +199,16 @@ Ext.Events.Tick:Subscribe(function()
     if not ok and not warned then
         warned = true
         Ext.Utils.PrintWarning("[HideCombatText] " .. tostring(err))
+    end
+end
+
+-- the UI runs on its own thread, touching it straight from Tick can break menus and input
+Ext.Events.Tick:Subscribe(function()
+    frame = frame + 1
+    if frame % 15 == 1 then checkCombat() end
+    if not queued then
+        queued = true
+        Ext.UI.Defer(syncUI)
     end
 end)
 

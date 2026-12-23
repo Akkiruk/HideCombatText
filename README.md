@@ -19,7 +19,7 @@ Conversations and cutscene subtitles are never touched.
 
 ## Requirements
 
-- Script Extender
+- Script Extender v33 or newer (it updates itself)
 - Mod Configuration Menu (optional). Without it the settings live in
   `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Script Extender\HideCombatText\settings.json`
 
