@@ -22,15 +22,18 @@ local function applyFailedRolls()
     local vars = Ext.Vars.GetModVariables(ModuleUUID)
     -- remember what the save had so unticking puts it back
     local before = vars.FailedRollsBefore
-    if not showFailedRolls then
-        if before == nil then vars.FailedRollsBefore = modifiers[HIDE_FAILED] == true end
-        modifiers[HIDE_FAILED] = true
-    elseif before ~= nil then
-        modifiers[HIDE_FAILED] = before
+    local current = modifiers[HIDE_FAILED] == true
+    local wanted = true
+    if showFailedRolls then
+        if before == nil then return end
+        wanted = before
         vars.FailedRollsBefore = nil
-    else
-        return
+    elseif before == nil then
+        vars.FailedRollsBefore = current
     end
+    -- every MCM change and level load comes through here, don't resend what's already set
+    if current == wanted then return end
+    modifiers[HIDE_FAILED] = wanted
     holder:Replicate("RulesetModifiers")
 end
 
