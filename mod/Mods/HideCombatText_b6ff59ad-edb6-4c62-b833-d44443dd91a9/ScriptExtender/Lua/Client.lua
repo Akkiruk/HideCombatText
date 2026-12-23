@@ -195,6 +195,7 @@ local function syncUI()
     local ok, err = pcall(function()
         eachWidget("Overlay", syncOverlay)
         eachWidget("OverheadInfo", syncOverheads)
+        eachWidget("OverheadInfo_c", syncOverheads)
     end)
     if not ok and not warned then
         warned = true
