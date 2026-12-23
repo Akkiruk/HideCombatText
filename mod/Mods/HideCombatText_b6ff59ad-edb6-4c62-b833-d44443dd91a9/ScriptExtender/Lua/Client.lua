@@ -1,6 +1,6 @@
 -- Hides the popup text the game draws over characters: damage numbers, Miss and other attack
 -- results, status names, XP, dice roll popups, NPC chatter and the crit flash, each on its own
--- tick. It only collapses the game's own UI elements every frame, nothing in the game changes.
+-- tick. It only hides the game's own UI elements every frame, nothing in the game changes.
 
 -- true means that kind still shows
 local DEFAULTS = {
@@ -133,7 +133,10 @@ local function syncOverlay(overlay)
             if kind == "ItemsControl" then
                 syncList(child, worldText)
             elseif child:GetProperty("Name") == "CritCamInfo" then
-                setVisibility(child, hides("show_crit_animation") and "Collapsed" or "Visible")
+                -- the game waits for this animation to finish and a collapsed one never starts,
+                -- so let it play see-through
+                local opacity = hides("show_crit_animation") and 0 or 1
+                if child:GetProperty("Opacity") ~= opacity then child:SetProperty("Opacity", opacity) end
             elseif depth < 8 then
                 walk(child, depth + 1)
             end
