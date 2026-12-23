@@ -100,8 +100,15 @@ Ext.Osiris.RegisterListener("LevelGameplayStarted", 2, "after", function()
     applyFailedRolls()
 end)
 
+-- the game or another mod can write its own difficulty settings back while you play
+Ext.Entity.OnChange("RulesetModifiers", function()
+    if not showFailedRolls then applyFailedRolls() end
+end)
+
 Ext.Events.SessionLoaded:Subscribe(function()
     loadSetting()
+    -- gameplay starts a while after this, and checks already roll before it
+    applyFailedRolls()
     local mcmEvents = Ext.ModEvents.BG3MCM
     if not mcmEvents then return end
     local function onChange(payload)
